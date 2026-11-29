@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <!-- outer glow -->
+    <path android:pathData="M60,4a56,56 0,1 1,0 112a56,56 0,1 1,0 -112z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="60" android:centerY="60" android:gradientRadius="56">
+                <item android:offset="0.62" android:color="#557CF3FF" />
+                <item android:offset="1" android:color="#007CF3FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Iraqi flag ring: red / white / black -->
+    <path android:pathData="M60,14a46,46 0,0 1,46 46" android:strokeColor="#FFCE1126" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M106,60a46,46 0,0 1,-46 46" android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M60,106a46,46 0,0 1,-46 -46" android:strokeColor="#FF1A1A1A" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M14,60a46,46 0,0 1,46 -46" android:strokeColor="#FFCE1126" android:strokeWidth="5" android:strokeLineCap="round" />
+    <!-- glass orb -->
+    <path android:pathData="M60,22a38,38 0,1 1,0 76a38,38 0,1 1,0 -76z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="30" android:startY="25" android:endX="92" android:endY="98">
+                <item android:offset="0" android:color="#FF2E5BFF" />
+                <item android:offset="0.5" android:color="#FF7B3DFF" />
+                <item android:offset="1" android:color="#FF0B1030" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- neural "A" mark -->
+    <path android:pathData="M44,80L60,38L76,80M50,66H70" android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M60,38m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" android:fillColor="#FF7CF3FF" />
+    <path android:pathData="M44,80m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" android:fillColor="#FF7CF3FF" />
+    <path android:pathData="M76,80m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" android:fillColor="#FF7CF3FF" />
+    <!-- specular highlight -->
+    <path android:pathData="M40,40a22,12 -30,0 1,30 -12a26,10 -20,0 0,-30 12z" android:fillColor="#66FFFFFF" />
+    <!-- green spark -->
+    <path android:pathData="M90,24l3,8l8,3l-8,3l-3,8l-3,-8l-8,-3l8,-3z" android:fillColor="#FF00C46A" />
+</vector>
