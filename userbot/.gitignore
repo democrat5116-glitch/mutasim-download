@@ -1,0 +1,8 @@
+*.session
+*.session-journal
+userbot.db
+userbot.db-*
+downloads/
+__pycache__/
+*.pyc
+.env
