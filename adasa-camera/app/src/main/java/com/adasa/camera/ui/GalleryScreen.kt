@@ -33,6 +33,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MotionPhotosOn
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Share
@@ -76,9 +77,15 @@ fun GalleryScreen(onClose: () -> Unit) {
         value = withContext(Dispatchers.IO) { runCatching { MediaSaver.listOwn(context) }.getOrDefault(emptyList()) }
     }
     var viewing by remember { mutableStateOf<Int?>(null) }
+    var editing by remember { mutableStateOf<Uri?>(null) }
     val glass = rememberBackdrop()
 
     BackHandler { if (viewing != null) viewing = null else onClose() }
+
+    editing?.let { u ->
+        EditorScreen(u, onClose = { editing = null }, onSaved = { editing = null; viewing = null; reload++ })
+        return
+    }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         val v = viewing
@@ -122,7 +129,7 @@ fun GalleryScreen(onClose: () -> Unit) {
                 }
             }
         } else {
-            Viewer(items, v, glass, onDeleted = { reload++; viewing = null }, onBack = { viewing = null })
+            Viewer(items, v, glass, onDeleted = { reload++; viewing = null }, onBack = { viewing = null }, onEdit = { editing = it })
         }
     }
 }
@@ -135,6 +142,7 @@ private fun Viewer(
     glass: com.adasa.camera.glass.Backdrop,
     onDeleted: () -> Unit,
     onBack: () -> Unit,
+    onEdit: (Uri) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -166,6 +174,9 @@ private fun Viewer(
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
                     context.startActivity(Intent.createChooser(send, "مشاركة"))
+                }
+                if (item?.isVideo == false) {
+                    GlassIconButton(glass, Icons.Outlined.Edit, "تعديل", size = 52.dp, active = true) { onEdit(item.uri) }
                 }
                 GlassIconButton(glass, Icons.Outlined.Delete, "حذف", size = 52.dp, tint = Color(0xFFFF453A)) {
                     item ?: return@GlassIconButton

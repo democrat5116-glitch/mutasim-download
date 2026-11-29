@@ -29,6 +29,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="label,segmentation_selfie" />
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="subject_segment" />
     </application>
 </manifest>

@@ -60,6 +60,20 @@ object MediaSaver {
     fun saveBitmap(context: Context, bitmap: Bitmap, prefix: String = "ADASA"): Uri? =
         saveJpegBytes(context, encodeJpeg(bitmap), prefix)
 
+    fun savePng(context: Context, bitmap: Bitmap, prefix: String = "ADASA"): Uri? {
+        val resolver = context.contentResolver
+        val values = imageValues(newName(prefix) + ".png", "image/png").apply { put(MediaStore.MediaColumns.IS_PENDING, 1) }
+        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return null
+        try {
+            resolver.openOutputStream(uri)?.use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        } catch (t: Throwable) {
+            resolver.delete(uri, null, null)
+            throw t
+        }
+        return uri
+    }
+
     data class Item(val uri: Uri, val isVideo: Boolean, val isLive: Boolean, val name: String, val dateMs: Long)
 
     /** Lists the media this app created (scoped storage: our own items need no permission). */
