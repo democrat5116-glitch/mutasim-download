@@ -195,6 +195,21 @@ class MainActivity : Activity() {
             return
         }
 
+        // Full lock: the big switch
+        val lockCard = card().apply {
+            if (prefs.fullLock) background = Ui.rounded(Ui.CARD, dp(18).toFloat(), Ui.DANGER, dp(2))
+        }
+        lockCard.addView(toggleRow(
+            "قفل كامل",
+            if (prefs.fullLock) "مفعّل — كل التطبيقات واكفة إلا الاتصال والرسائل" else "يوكف كل التطبيقات مرة وحدة إلا الاتصال والرسائل",
+            prefs.fullLock,
+        ) { on ->
+            prefs.fullLock = on
+            Policy.applyApps(this)
+            if (on) Policy.lockNow(this) else show(Screen.HOME)
+        })
+        body.addView(lockCard)
+
         // Quick actions
         val actions = card()
         actions.addView(text("إجراءات سريعة", 17f, Ui.TEXT, true))

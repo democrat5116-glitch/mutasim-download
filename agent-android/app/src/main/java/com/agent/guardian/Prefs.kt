@@ -58,6 +58,11 @@ class Prefs(context: Context) {
         get() = sp.getStringSet(K_SUSPENDED, emptySet())!!.toSet()
         set(v) = sp.edit().putStringSet(K_SUSPENDED, v).apply()
 
+    /** Full lock: every app stopped except phone/SMS, until the parent turns it off. */
+    var fullLock: Boolean
+        get() = sp.getBoolean(K_FULL_LOCK, false)
+        set(v) = sp.edit().putBoolean(K_FULL_LOCK, v).apply()
+
     var ownerInitDone: Boolean
         get() = sp.getBoolean(K_OWNER_INIT, false)
         set(v) = sp.edit().putBoolean(K_OWNER_INIT, v).apply()
@@ -95,5 +100,6 @@ class Prefs(context: Context) {
         const val K_BED_START = "bed_start"
         const val K_BED_END = "bed_end"
         const val K_OWNER_INIT = "owner_init_done"
+        const val K_FULL_LOCK = "full_lock"
     }
 }

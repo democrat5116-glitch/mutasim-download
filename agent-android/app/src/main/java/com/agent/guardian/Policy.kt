@@ -114,14 +114,14 @@ object Policy {
 
     /**
      * Brings the device in line with the saved rules:
-     * suspended = blocked apps ∪ (all launchable apps during bedtime, minus phone/SMS).
+     * suspended = blocked apps ∪ (all launchable apps during full lock or bedtime, minus phone/SMS).
      * Suspended apps stay installed; Android shows "paused by your parent" when opened.
      */
     fun applyApps(c: Context) {
         if (!isOwner(c)) return
         val p = Prefs(c)
         val target = p.blocked.toMutableSet()
-        if (isBedtimeNow(p)) {
+        if (p.fullLock || isBedtimeNow(p)) {
             target += launchableApps(c).map { it.pkg }
             target -= bedtimeAllowed(c)
         }
@@ -191,6 +191,7 @@ object Policy {
         d.setShortSupportMessage(a, null)
         d.setLongSupportMessage(a, null)
         p.bedtimeOn = false
+        p.fullLock = false
         p.ownerInitDone = false
         scheduleNextBedtimeCheck(c)
         @Suppress("DEPRECATION")
