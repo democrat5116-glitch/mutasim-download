@@ -19,6 +19,7 @@
 | أوامر وقتية | `.autobio نص` · `.autoname نص` (+ `on/off`) |
 | ترحيب | `.setwelcome نص` · `.delwelcome` |
 | حماية المجموعة | `.lock links` · `.unlock` · `.locks` |
+| 🛡 الدرع (مضاد التطيير) | `.guard on/off` · `.guard status` · `.trust` (بالرد) · `.trusted` |
 
 ## 🚀 التشغيل
 

@@ -11,12 +11,12 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 import config
-from modules import admin, aichat, autoreply, copy, download, groupguard, save, shortcuts, tagall, timed, translate, welcome
+from modules import admin, aichat, autoreply, copy, download, groupguard, save, shield, shortcuts, tagall, timed, translate, welcome
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 log = logging.getLogger("userbot")
 
-MODULES = [admin, autoreply, aichat, shortcuts, download, save, copy, tagall, translate, timed, welcome, groupguard]
+MODULES = [admin, autoreply, aichat, shortcuts, download, save, copy, tagall, translate, timed, welcome, groupguard, shield]
 
 
 async def main():
@@ -37,8 +37,9 @@ async def main():
         except Exception:  # noqa: BLE001
             log.exception("فشل تحميل الوحدة %s", m.__name__)
 
-    # مهام الخلفية (تغيير الاسم/البايو تلقائياً مثلاً)
+    # مهام الخلفية (تغيير الاسم/البايو تلقائياً + مراقب الدرع)
     await timed.start_background(client)
+    await shield.start_background(client)
 
     log.info("✅ اليوزربوت شغّال على حساب: %s (%s)", me.first_name, me.id)
     log.info("اكتب %shelp بأي محادثة حتى تشوف الأوامر.", config.PREFIX)
